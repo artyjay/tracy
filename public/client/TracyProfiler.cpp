@@ -282,12 +282,14 @@ static bool EnsureReadable( uintptr_t address )
     return mapping && EnsureReadable( *mapping );
 }
 #elif defined WIN32
+#if 0
 static bool EnsureReadable( uintptr_t address )
 {
     MEMORY_BASIC_INFORMATION memInfo;
     VirtualQuery( reinterpret_cast<void*>( address ), &memInfo, sizeof( memInfo ) );
     return memInfo.Protect != PAGE_NOACCESS;
 }
+#endif
 #else
 static bool EnsureReadable( uintptr_t address )
 {
